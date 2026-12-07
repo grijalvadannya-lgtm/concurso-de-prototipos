@@ -1,0 +1,780 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concurso Nacional de Prototipos</title>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            background-color: #f5f1f1;
+        }
+
+        /* MENU VERTICAL */
+        nav {
+            width: 200px;
+            height: 100vh;
+            background-color: #650d0d;
+            position: sticky;
+            top: 0;
+            padding: 20px 10px;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        nav h2 {
+            color: white;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            margin: 7px 0;
+            background-color: #8d2020;
+            border-radius: 5px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #c64a4a;
+            transform: translateX(5px);
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        main {
+            flex: 1;
+            padding: 25px;
+            min-width: 0;
+        }
+
+        .datos {
+            text-align: center;
+            color: #650d0d;
+            font-weight: bold;
+        }
+
+        /* MARQUESINA */
+        marquee {
+            background-color: #650d0d;
+            color: white;
+            padding: 13px;
+            font-size: 20px;
+            margin: 15px 0;
+        }
+
+        /* MENU HORIZONTAL */
+        .menu-horizontal {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background-color: #8d2020;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .menu-horizontal a {
+            color: white;
+            text-decoration: none;
+            background-color: #650d0d;
+            padding: 12px 16px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .menu-horizontal a:hover {
+            background-color: #c64a4a;
+            transform: scale(1.08);
+        }
+
+        /* SECCIONES */
+        section {
+            background-color: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px #00000020;
+            scroll-margin-top: 15px;
+        }
+
+        h1 {
+            color: #650d0d;
+            text-align: center;
+            animation: aparecer 2s ease;
+        }
+
+        h2 {
+            color: #8d2020;
+            border-bottom: 2px solid #8d2020;
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            color: #650d0d;
+        }
+
+        p, li {
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        /* ANIMACION */
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* GALERIA */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .galeria figure {
+            margin: 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .galeria img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: 0.5s;
+            opacity: 0.85;
+        }
+
+        .galeria img:hover {
+            transform: scale(1.08);
+            opacity: 1;
+        }
+
+        figcaption {
+            padding: 8px;
+            color: #650d0d;
+            font-weight: bold;
+        }
+
+        /* VIDEO Y AUDIO */
+        video {
+            width: 100%;
+            max-width: 650px;
+            display: block;
+            margin: 15px auto;
+        }
+
+        audio {
+            width: 100%;
+            max-width: 500px;
+            display: block;
+            margin: 15px auto;
+        }
+
+        iframe {
+            width: 100%;
+            border: 0;
+        }
+
+        /* FORMULARIO */
+        form {
+            max-width: 550px;
+            margin: auto;
+        }
+
+        form label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        form button {
+            background-color: #650d0d;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        form button:hover {
+            background-color: #a52a2a;
+        }
+
+        #resultado {
+            text-align: center;
+            color: #650d0d;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* ENLACE PAGINA OFICIAL */
+        .link-oficial {
+            display: inline-block;
+            color: white;
+            background: linear-gradient(135deg, #650d0d, #a52a2a);
+            text-decoration: none;
+            font-family: Georgia, serif;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            padding: 14px 25px;
+            border-radius: 30px;
+            box-shadow: 0 4px 8px #00000030;
+            transition: 0.4s;
+        }
+
+        .link-oficial:hover {
+            background: #c64a4a;
+            transform: scale(1.08);
+            letter-spacing: 2px;
+        }
+
+        /* RESPONSIVA PARA CELULARES */
+        @media (max-width: 700px) {
+
+            body {
+                display: block;
+            }
+
+            nav {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 10px;
+                display: flex;
+                align-items: center;
+                overflow-x: auto;
+                overflow-y: hidden;
+                gap: 8px;
+                white-space: nowrap;
+            }
+
+            nav h2 {
+                display: none;
+            }
+
+            nav a {
+                flex: 0 0 auto;
+                padding: 12px 16px;
+                background-color: #801414;
+                border-radius: 20px;
+                font-size: 14px;
+                margin: 0;
+            }
+
+            nav a:hover {
+                transform: scale(1.05);
+            }
+
+            .menu-horizontal {
+                display: flex;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                overflow-y: hidden;
+                gap: 8px;
+                padding: 12px 5px;
+                border-radius: 8px;
+            }
+
+            .menu-horizontal a {
+                flex: 0 0 auto;
+                padding: 11px 16px;
+                background-color: #680c0c;
+                border-radius: 20px;
+                font-size: 13px;
+                white-space: nowrap;
+            }
+
+            main {
+                padding: 12px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            h3 {
+                font-size: 20px;
+            }
+
+            p, li {
+                font-size: 16px;
+                line-height: 1.5;
+            }
+
+            section {
+                padding: 17px;
+                margin: 15px 0;
+            }
+
+            .galeria {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .galeria img {
+                height: 130px;
+            }
+
+            form input,
+            form textarea {
+                width: 100%;
+            }
+
+            iframe, video {
+                max-width: 100%;
+            }
+
+            .link-oficial {
+                font-size: 16px;
+                padding: 12px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MENU VERTICAL -->
+    <nav>
+        <h2>MENÚ</h2>
+        <a href="#inicio">Inicio</a>
+        <a href="#historia">Historia</a>
+        <a href="#que-es">¿Qué es?</a>
+        <a href="#procedimiento">Procedimiento</a>
+        <a href="#galeria">Galería</a>
+        <a href="#video">Video</a>
+        <a href="#audio">Audio</a>
+        <a href="#mapa">Mapa</a>
+        <a href="#formulario">Formulario</a>
+        <a href="#marcos">Marcos</a>
+    </nav>
+
+    <main>
+
+        <div class="datos">
+            <p>Grijalva Dagnino Dannya</p>
+            <p>5B - Programación - Matutino</p>
+        </div>
+
+        <marquee>
+            ¡Bienvenidos al Concurso Nacional de Prototipos y Proyectos de Emprendimiento!
+        </marquee>
+
+        <!-- MENU HORIZONTAL -->
+        <div class="menu-horizontal">
+            <a href="#inicio">Inicio</a>
+            <a href="#historia">Historia</a>
+            <a href="#que-es">¿Qué es?</a>
+            <a href="#procedimiento">Procedimiento</a>
+            <a href="#galeria">Galería</a>
+            <a href="#video">Video</a>
+            <a href="#audio">Audio</a>
+            <a href="#mapa">Mapa</a>
+            <a href="#formulario">Formulario</a>
+            <a href="#marcos">Marcos</a>
+        </div>
+
+        <!-- INICIO -->
+        <section id="inicio">
+            <h1>Concurso Nacional de Prototipos</h1>
+
+            <p>
+                El Concurso Nacional de Prototipos y Proyectos de Emprendimiento
+                es un evento académico que impulsa la creatividad, innovación
+                y desarrollo tecnológico de los estudiantes.
+            </p>
+
+            <p>
+                Su objetivo es que los participantes presenten proyectos
+                originales que propongan soluciones a diferentes necesidades
+                de la sociedad.
+            </p>
+        </section>
+
+        <!-- HISTORIA -->
+        <section id="historia">
+            <h2>Historia del concurso</h2>
+
+            <p>
+                El Concurso Nacional de Prototipos forma parte de las actividades
+                académicas de la Dirección General de Educación Tecnológica
+                Industrial y de Servicios (DGETI).
+            </p>
+
+            <p>
+                A través de este evento, los estudiantes tienen la oportunidad
+                de demostrar sus conocimientos, habilidades y creatividad
+                mediante la elaboración de proyectos tecnológicos y de
+                emprendimiento.
+            </p>
+
+            <p>
+                Con el paso del tiempo, el concurso se ha convertido en un
+                espacio para compartir ideas innovadoras y desarrollar
+                soluciones a problemas reales.
+            </p>
+        </section>
+
+        <!-- QUE ES -->
+        <section id="que-es">
+            <h2>¿Qué es el concurso?</h2>
+
+            <p>
+                Es una competencia académica en la que estudiantes de
+                instituciones educativas presentan prototipos y proyectos
+                de emprendimiento.
+            </p>
+
+            <h3>Objetivos principales</h3>
+
+            <ul>
+                <li>Fomentar la creatividad y la innovación.</li>
+                <li>Desarrollar habilidades tecnológicas.</li>
+                <li>Promover el trabajo en equipo.</li>
+                <li>Crear soluciones para problemas de la sociedad.</li>
+                <li>Impulsar el espíritu emprendedor.</li>
+            </ul>
+
+            <h3>Importancia</h3>
+
+            <p>
+                Este concurso permite que los estudiantes apliquen lo aprendido
+                en clase y desarrollen proyectos que pueden convertirse en
+                propuestas útiles para la comunidad.
+            </p>
+        </section>
+
+        <!-- PROCEDIMIENTO -->
+        <section id="procedimiento">
+            <h2>Procedimiento del concurso</h2>
+
+            <p>
+                Para participar en el concurso se deben seguir diferentes
+                etapas, desde la elaboración del proyecto hasta su presentación
+                y evaluación.
+            </p>
+
+            <ol>
+                <li>
+                    <b>Registro:</b> los participantes realizan su inscripción
+                    de acuerdo con la convocatoria.
+                </li>
+
+                <li>
+                    <b>Elaboración:</b> desarrollan su prototipo o proyecto
+                    de emprendimiento.
+                </li>
+
+                <li>
+                    <b>Documentación:</b> preparan los documentos que explican
+                    el funcionamiento y características del proyecto.
+                </li>
+
+                <li>
+                    <b>Presentación:</b> exponen su propuesta ante los
+                    evaluadores.
+                </li>
+
+                <li>
+                    <b>Evaluación:</b> el jurado revisa los proyectos tomando
+                    en cuenta los criterios establecidos.
+                </li>
+
+                <li>
+                    <b>Resultados:</b> se dan a conocer los resultados y
+                    reconocimientos.
+                </li>
+            </ol>
+        </section>
+
+        <!-- GALERIA -->
+        <section id="galeria">
+            <h2>Galería de imágenes</h2>
+
+            <p>
+                Fotografías relacionadas con los concursos de prototipos,
+                exposiciones y proyectos tecnológicos.
+            </p>
+
+            <div class="galeria">
+
+                <figure>
+                    <img src="1.jpeg" alt="Concurso de prototipos">
+                    <figcaption>Concurso de prototipos</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="2.jpeg" alt="Presentación de proyectos">
+                    <figcaption>Presentación de proyectos</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="3.jpeg" alt="Exposición tecnológica">
+                    <figcaption>Exposición tecnológica</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="4.jpeg" alt="Participantes">
+                    <figcaption>Participantes</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="5.jpeg" alt="Prototipos">
+                    <figcaption>Prototipos</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="9.jpeg" alt="Innovación">
+                    <figcaption>Innovación</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="7.jpeg" alt="Proyectos escolares">
+                    <figcaption>Proyectos escolares</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="8.jpeg" alt="Exposición de ideas">
+                    <figcaption>Exposición de ideas</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="11.jpeg" alt="Desarrollo tecnológico">
+                    <figcaption>Desarrollo tecnológico</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="12.jpeg" alt="Presentación de prototipos">
+                    <figcaption>Presentación de prototipos</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="13.jpeg" alt="Concurso académico">
+                    <figcaption>Concurso académico</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="14.jpeg" alt="Innovación estudiantil">
+                    <figcaption>Innovación estudiantil</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="17.jpeg" alt="Proyectos tecnológicos">
+                    <figcaption>Proyectos tecnológicos</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="18.jpeg" alt="Exposición de trabajos">
+                    <figcaption>Exposición de trabajos</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="19.jpeg" alt="Participación estudiantil">
+                    <figcaption>Participación estudiantil</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="20.jpeg" alt="Concurso escolar">
+                    <figcaption>Concurso escolar</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="21.jpeg" alt="Proyectos de estudiantes">
+                    <figcaption>Proyectos de estudiantes</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="22.jpeg" alt="Creatividad">
+                    <figcaption>Creatividad</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="23.jpeg" alt="Tecnología">
+                    <figcaption>Tecnología</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="15.jpeg" alt="Presentación final">
+                    <figcaption>Presentación final</figcaption>
+                </figure>
+
+            </div>
+        </section>
+
+        <!-- VIDEO -->
+        <section id="video">
+            <h2>Video relacionado con el concurso</h2>
+
+            <p>
+                En este apartado se presenta un video relacionado con
+                los concursos de prototipos y la innovación estudiantil.
+            </p>
+
+            <video controls>
+                <source src="prototipos.mp4" type="video/mp4">
+                Tu navegador no puede reproducir este video.
+            </video>
+        </section>
+
+        <!-- AUDIO -->
+        <section id="audio">
+            <h2>Audio</h2>
+
+            <p>
+                Escucha el audio relacionado con el tema del concurso.
+            </p>
+
+            <audio controls>
+                <source src="prototipo.MP3" type="audio/mpeg">
+                Tu navegador no puede reproducir este audio.
+            </audio>
+        </section>
+
+        <!-- MAPA -->
+        <section id="mapa">
+            <h2>Ubicación</h2>
+
+            <p>
+                Ubicación del CETis 128 en Nogales, Sonora.
+            </p>
+
+            <iframe
+                src="https://maps.google.com/maps?q=CETis%20128%20Nogales%20Sonora&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                height="400"
+                loading="lazy">
+            </iframe>
+        </section>
+
+        <!-- FORMULARIO -->
+        <section id="formulario">
+            <h2>Formulario de contacto</h2>
+
+            <p>
+                Completa el siguiente formulario para compartir tus comentarios
+                sobre el concurso.
+            </p>
+
+            <form id="miFormulario">
+
+                <label for="nombre">Nombre:</label>
+                <input
+                    type="text"
+                    id="nombre"
+                    placeholder="Escribe tu nombre"
+                    required>
+
+                <label for="correo">Correo electrónico:</label>
+                <input
+                    type="email"
+                    id="correo"
+                    placeholder="Escribe tu correo"
+                    required>
+
+                <label for="comentario">Comentario:</label>
+                <textarea
+                    id="comentario"
+                    rows="5"
+                    placeholder="Escribe tu comentario"
+                    required></textarea>
+
+                <button type="submit">Enviar</button>
+                <button type="reset">Limpiar</button>
+
+            </form>
+
+            <p id="resultado"></p>
+        </section>
+
+        <!-- MARCOS -->
+        <section id="marcos">
+            <h2>Marcos</h2>
+
+            <p>
+                En este apartado puedes consultar la página adicional.
+            </p>
+
+            <a class="link-oficial"
+               href="https://dgeti.sep.gob.mx/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Página oficial de DGETI
+            </a>
+
+            <br><br>
+
+            <iframe
+                src="marco.html"
+                height="400"
+                title="Página de marcos">
+            </iframe>
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT DEL FORMULARIO -->
+    <script>
+        document.getElementById("miFormulario").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let nombre = document.getElementById("nombre").value;
+            let correo = document.getElementById("correo").value;
+            let comentario = document.getElementById("comentario").value;
+
+            document.getElementById("resultado").innerHTML =
+                "¡Formulario completado correctamente!<br>" +
+                "Nombre: " + nombre + "<br>" +
+                "Correo: " + correo + "<br>" +
+                "Comentario: " + comentario;
+
+            this.reset();
+
+        });
+    </script>
+
+</body>
+</html>
