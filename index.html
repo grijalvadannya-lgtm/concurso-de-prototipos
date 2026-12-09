@@ -24,7 +24,7 @@
             background-color: #f5f1f1;
         }
 
-        /* MENU VERTICAL DE COMPUTADORA */
+        /* MENU VERTICAL */
 
         nav {
             width: 200px;
@@ -40,7 +40,7 @@
         nav h2 {
             color: white;
             text-align: center;
-            font-size: 20px;
+            font-size: 18px;
         }
 
         nav a {
@@ -60,7 +60,7 @@
             transform: translateX(5px);
         }
 
-        /* BARRA SUPERIOR PARA CELULAR */
+        /* BARRA MOVIL */
 
         .barra-movil {
             display: none;
@@ -74,7 +74,7 @@
             display: none;
         }
 
-        /* CONTENIDO PRINCIPAL */
+        /* CONTENIDO */
 
         main {
             flex: 1;
@@ -302,8 +302,6 @@
                 background-color: #f5f1f1;
             }
 
-            /* BARRA SUPERIOR */
-
             .barra-movil {
                 display: flex;
                 align-items: center;
@@ -333,7 +331,7 @@
                 font-weight: bold;
             }
 
-            /* MENU LATERAL DESPLEGABLE */
+            /* MENU LATERAL */
 
             nav {
                 position: fixed;
@@ -346,19 +344,13 @@
                 background-color: #650d0d;
                 padding: 20px 15px;
                 z-index: 1001;
-
                 display: flex;
                 flex-direction: column;
-
                 overflow-y: auto;
-
                 transform: translateX(-105%);
                 transition: transform 0.35s ease;
-
                 box-shadow: 4px 0 15px #00000040;
             }
-
-            /* ABRIR MENU */
 
             nav.menu-abierto {
                 transform: translateX(0);
@@ -367,7 +359,7 @@
             nav h2 {
                 color: white;
                 text-align: center;
-                font-size: 22px;
+                font-size: 19px;
                 margin: 15px 0 20px;
                 padding-bottom: 15px;
                 border-bottom: 1px solid #a52a2a;
@@ -391,8 +383,6 @@
                 transform: translateX(5px);
             }
 
-            /* BOTON CERRAR */
-
             .cerrar-menu {
                 display: block;
                 align-self: flex-end;
@@ -403,8 +393,6 @@
                 cursor: pointer;
                 padding: 5px 10px;
             }
-
-            /* FONDO OSCURO */
 
             .fondo-menu.activo {
                 display: block;
@@ -459,8 +447,6 @@
                 margin: 15px 0;
             }
 
-            /* GALERIA */
-
             .galeria {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 10px;
@@ -470,14 +456,10 @@
                 height: 130px;
             }
 
-            /* FORMULARIO */
-
             form input,
             form textarea {
                 width: 100%;
             }
-
-            /* VIDEO Y MAPA */
 
             iframe, video {
                 max-width: 100%;
@@ -487,7 +469,6 @@
                 font-size: 15px;
                 padding: 12px 18px;
             }
-
         }
 
     </style>
@@ -498,13 +479,8 @@
     <!-- BARRA SUPERIOR PARA CELULAR -->
 
     <div class="barra-movil">
-
-        <button id="abrirMenu" aria-label="Abrir menú">
-            ☰
-        </button>
-
+        <button id="abrirMenu" aria-label="Abrir menú">☰</button>
         <span>Concurso Nacional de Prototipos</span>
-
     </div>
 
     <!-- FONDO OSCURO -->
@@ -516,28 +492,26 @@
     <nav id="menuVertical">
 
         <button class="cerrar-menu" id="cerrarMenu"
-            aria-label="Cerrar menú">
-            ✕
-        </button>
+            aria-label="Cerrar menú">✕</button>
 
-        <h2>MENÚ</h2>
+        <h2>ÍNDICE DE CONTENIDO</h2>
 
-        <a href="#inicio">Inicio</a>
-        <a href="#historia">Historia</a>
-        <a href="#que-es">¿Qué es?</a>
-        <a href="#procedimiento">Procedimiento</a>
-        <a href="#galeria">Galería</a>
-        <a href="#video">Video</a>
-        <a href="#audio">Audio</a>
-        <a href="#mapa">Mapa</a>
-        <a href="#formulario">Formulario</a>
-        <a href="#marcos">Marcos</a>
+        <a href="#inicio">Página principal</a>
+        <a href="#historia">Antecedentes</a>
+        <a href="#que-es">Descripción</a>
+        <a href="#procedimiento">Etapas del concurso</a>
+        <a href="#galeria">Evidencia fotográfica</a>
+        <a href="#video">Material audiovisual</a>
+        <a href="#audio">Presentación auditiva</a>
+        <a href="#mapa">Ubicación</a>
+        <a href="#formulario">Registro de comentarios</a>
+        <a href="#marcos">Página complementaria</a>
 
     </nav>
 
-    <!-- CONTENIDO -->
-
     <main>
+
+        <!-- DATOS ESCOLARES -->
 
         <div class="datos">
             <p>Grijalva Dagnino Dannya</p>
@@ -554,20 +528,20 @@
 
         <div class="menu-horizontal">
 
-            <a href="#inicio">Inicio</a>
-            <a href="#historia">Historia</a>
-            <a href="#que-es">¿Qué es?</a>
-            <a href="#procedimiento">Procedimiento</a>
-            <a href="#galeria">Galería</a>
-            <a href="#video">Video</a>
-            <a href="#audio">Audio</a>
-            <a href="#mapa">Mapa</a>
-            <a href="#formulario">Formulario</a>
-            <a href="#marcos">Marcos</a>
+            <a href="#inicio">Página principal</a>
+            <a href="#historia">Antecedentes</a>
+            <a href="#que-es">Descripción</a>
+            <a href="#procedimiento">Etapas del concurso</a>
+            <a href="#galeria">Evidencia fotográfica</a>
+            <a href="#video">Material audiovisual</a>
+            <a href="#audio">Presentación auditiva</a>
+            <a href="#mapa">Ubicación</a>
+            <a href="#formulario">Registro de comentarios</a>
+            <a href="#marcos">Página complementaria</a>
 
         </div>
 
-        <!-- INICIO -->
+        <!-- PAGINA PRINCIPAL -->
 
         <section id="inicio">
 
@@ -588,11 +562,11 @@
 
         </section>
 
-        <!-- HISTORIA -->
+        <!-- ANTECEDENTES -->
 
         <section id="historia">
 
-            <h2>Historia del concurso</h2>
+            <h2>Antecedentes del concurso</h2>
 
             <p>
                 El Concurso Nacional de Prototipos forma parte de
@@ -616,11 +590,11 @@
 
         </section>
 
-        <!-- QUE ES -->
+        <!-- DESCRIPCION -->
 
         <section id="que-es">
 
-            <h2>¿Qué es el concurso?</h2>
+            <h2>Descripción del concurso</h2>
 
             <p>
                 Es una competencia académica en la que estudiantes
@@ -649,11 +623,11 @@
 
         </section>
 
-        <!-- PROCEDIMIENTO -->
+        <!-- ETAPAS DEL CONCURSO -->
 
         <section id="procedimiento">
 
-            <h2>Procedimiento del concurso</h2>
+            <h2>Etapas del concurso</h2>
 
             <p>
                 Para participar en el concurso se deben seguir
@@ -698,11 +672,11 @@
 
         </section>
 
-        <!-- GALERIA -->
+        <!-- EVIDENCIA FOTOGRAFICA -->
 
         <section id="galeria">
 
-            <h2>Galería de imágenes</h2>
+            <h2>Evidencia fotográfica</h2>
 
             <p>
                 Fotografías relacionadas con los concursos de
@@ -815,11 +789,11 @@
 
         </section>
 
-        <!-- VIDEO -->
+        <!-- MATERIAL AUDIOVISUAL -->
 
         <section id="video">
 
-            <h2>Video relacionado con el concurso</h2>
+            <h2>Material audiovisual</h2>
 
             <p>
                 En este apartado se presenta un video relacionado
@@ -834,11 +808,11 @@
 
         </section>
 
-        <!-- AUDIO -->
+        <!-- PRESENTACION AUDITIVA -->
 
         <section id="audio">
 
-            <h2>Audio</h2>
+            <h2>Presentación auditiva</h2>
 
             <p>
                 Escucha el audio relacionado con el tema del concurso.
@@ -851,7 +825,7 @@
 
         </section>
 
-        <!-- MAPA -->
+        <!-- UBICACION -->
 
         <section id="mapa">
 
@@ -870,11 +844,11 @@
 
         </section>
 
-        <!-- FORMULARIO -->
+        <!-- REGISTRO DE COMENTARIOS -->
 
         <section id="formulario">
 
-            <h2>Formulario de contacto</h2>
+            <h2>Registro de comentarios</h2>
 
             <p>
                 Completa el siguiente formulario para compartir
@@ -917,14 +891,15 @@
 
         </section>
 
-        <!-- MARCOS -->
+        <!-- PAGINA COMPLEMENTARIA -->
 
         <section id="marcos">
 
-            <h2>Marcos</h2>
+            <h2>Página complementaria</h2>
 
             <p>
-                En este apartado puedes consultar la página adicional.
+                Consulta la página oficial de la Dirección General
+                de Educación Tecnológica Industrial y de Servicios.
             </p>
 
             <a class="link-oficial"
@@ -941,7 +916,7 @@
             <iframe
                 src="marco.html"
                 height="400"
-                title="Página de marcos">
+                title="Página complementaria">
             </iframe>
 
         </section>
@@ -953,19 +928,14 @@
     <script>
 
         const menu = document.getElementById("menuVertical");
-
         const fondo = document.getElementById("fondoMenu");
-
         const abrir = document.getElementById("abrirMenu");
-
         const cerrar = document.getElementById("cerrarMenu");
 
         function abrirMenu() {
 
             menu.classList.add("menu-abierto");
-
             fondo.classList.add("activo");
-
             document.body.style.overflow = "hidden";
 
         }
@@ -973,28 +943,20 @@
         function cerrarMenu() {
 
             menu.classList.remove("menu-abierto");
-
             fondo.classList.remove("activo");
-
             document.body.style.overflow = "";
 
         }
 
         abrir.addEventListener("click", abrirMenu);
-
         cerrar.addEventListener("click", cerrarMenu);
-
         fondo.addEventListener("click", cerrarMenu);
-
-        /* CERRAR AL SELECCIONAR UNA OPCION */
 
         document.querySelectorAll("#menuVertical a").forEach(function(enlace) {
 
             enlace.addEventListener("click", cerrarMenu);
 
         });
-
-        /* CERRAR CON LA TECLA ESC */
 
         document.addEventListener("keydown", function(event) {
 
@@ -1015,9 +977,7 @@
             event.preventDefault();
 
             let nombre = document.getElementById("nombre").value;
-
             let correo = document.getElementById("correo").value;
-
             let comentario = document.getElementById("comentario").value;
 
             document.getElementById("resultado").textContent =
