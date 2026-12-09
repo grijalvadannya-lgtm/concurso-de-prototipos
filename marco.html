@@ -3,21 +3,67 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mi marco</title>
+
     <style>
         body {
             background-color: #680c0c;
             color: white;
-            font-family: Arial;
+            font-family: Arial, sans-serif;
             text-align: center;
             padding: 20px;
+            margin: 0;
         }
+
+        .mascara {
+            width: 300px;
+            height: 300px;
+            margin: 10px auto 30px;
+            background-color: white;
+            border: 7px solid #d4af37;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 25px #d4af37;
+            overflow: hidden;
+        }
+
+        .mascara img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        h2 {
+            font-size: 32px;
+            margin-top: 20px;
+        }
+
+        p {
+            font-size: 19px;
+        }
+
+        .titulo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
     </style>
 </head>
+
 <body>
 
+    <div class="mascara">
+        <img src="logo.jpg" alt="Logo del concurso">
+    </div>
+
     <h2>¡Bienvenidos!</h2>
-    <p>Concurso Nacional de Prototipos</p>
+
+    <p class="titulo">Concurso Nacional de Prototipos</p>
+
     <p>Creatividad, tecnología e innovación.</p>
 
 </body>
